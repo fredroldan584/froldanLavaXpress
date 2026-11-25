@@ -34,8 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET')
 if ($_SERVER['REQUEST_METHOD'] == 'POST')
 {
     $input = $_POST;
-        $sql = "INSERT INTO pedido (codigo_cliente, fecha, servicio, cantidad, total)
-            VALUES (:codigo_cliente, :fecha, :servicio, :cantidad, :total)";
+            $sql = "INSERT INTO pedido (codigo_cliente, fecha, servicio, cantidad, total, foto)
+            VALUES (:codigo_cliente, :fecha, :servicio, :cantidad, :total, :foto)";
     $statement = $dbConn->prepare($sql);
     bindAllValues($statement, $input);
     $statement->execute();
