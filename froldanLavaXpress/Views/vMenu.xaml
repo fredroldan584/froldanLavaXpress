@@ -12,7 +12,7 @@
         <Button Text="👥  Clientes" Style="{StaticResource estiloBoton}" Clicked="btnClientes_Clicked" />
         <Button Text="🧺  Nuevo pedido" Style="{StaticResource estiloBoton}" Clicked="btnNuevoPedido_Clicked" />
         <Button Text="📋  Pedidos" Style="{StaticResource estiloBoton}" Clicked="btnPedidos_Clicked" />
-        <Button Text="🚚  Entregas a domicilio" Style="{StaticResource estiloBoton}" Clicked="btnProximamente_Clicked" />
+        <Button Text="🚚  Entregas a domicilio" Style="{StaticResource estiloBoton}" Clicked="btnEntregas_Clicked" />
         <Button Text="Cerrar sesión" Style="{StaticResource estiloBoton}" BackgroundColor="Gray"
                 Clicked="btnCerrarSesion_Clicked" />
     </VerticalStackLayout>

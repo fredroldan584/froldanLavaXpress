@@ -36,4 +36,10 @@ public partial class vMenu : ContentPage
     {
         await Navigation.PushAsync(new vPedidos());
     }
+
+    // Abre la lista de pedidos listos para entregar
+    private async void btnEntregas_Clicked(object sender, EventArgs e)
+    {
+        await Navigation.PushAsync(new vEntregas());
+    }
 }

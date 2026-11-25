@@ -12,5 +12,11 @@
         public string estado { get; set; } = "";
         public string? foto { get; set; }          // puede venir vacío (NULL)
         public string cliente { get; set; } = "";  // nombre del cliente (viene del JOIN)
+
+        // Datos del cliente para la entrega a domicilio (vienen del JOIN)
+        public string telefono { get; set; } = "";
+        public string direccion { get; set; } = "";
+        public double? latitud { get; set; }     // NULL si aún no se guarda la ubicación
+        public double? longitud { get; set; }
     }
 }

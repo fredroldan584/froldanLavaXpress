@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET')
 {
     if (isset($_GET['codigo']))
     {
-        $sql = $dbConn->prepare("SELECT p.*, CONCAT(c.nombre, ' ', c.apellido) AS cliente
+        $sql = $dbConn->prepare("SELECT p.*, CONCAT(c.nombre, ' ', c.apellido) AS cliente, c.telefono, c.direccion, c.latitud, c.longitud
                                  FROM pedido p INNER JOIN cliente c ON p.codigo_cliente = c.codigo
                                  WHERE p.codigo=:codigo");
         $sql->bindValue(':codigo', $_GET['codigo']);
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET')
     }
     else
     {
-        $sql = $dbConn->prepare("SELECT p.*, CONCAT(c.nombre, ' ', c.apellido) AS cliente
+        $sql = $dbConn->prepare("SELECT p.*, CONCAT(c.nombre, ' ', c.apellido) AS cliente, c.telefono, c.direccion, c.latitud, c.longitud
                                  FROM pedido p INNER JOIN cliente c ON p.codigo_cliente = c.codigo
                                  ORDER BY p.codigo DESC");
         $sql->execute();
