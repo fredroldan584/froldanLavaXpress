@@ -20,6 +20,27 @@ public partial class vDetallePedido : ContentPage
         lblCantidad.Text = datos.cantidad.ToString("0.##");
         lblTotal.Text = "$ " + datos.total.ToString("0.00");
         pkEstado.SelectedItem = datos.estado;   // muestra el estado actual
+
+        // Si el pedido tiene foto y existe en este dispositivo, la muestra
+        // Separa las rutas guardadas y muestra cada foto
+        if (!string.IsNullOrEmpty(datos.foto))
+        {
+            string[] rutas = datos.foto.Split(';');
+            foreach (string ruta in rutas)
+            {
+                if (File.Exists(ruta))
+                {
+                    hslFotos.Children.Add(new Image
+                    {
+                        Source = ImageSource.FromFile(ruta),
+                        HeightRequest = 150,
+                        WidthRequest = 150,
+                        Aspect = Aspect.AspectFill
+                    });
+                }
+            }
+        }
+
     }
 
     // PUT: cambia solo el estado (datos por la URL, como en clientes)

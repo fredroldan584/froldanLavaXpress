@@ -17,6 +17,7 @@ public partial class vNuevoPedido : ContentPage
     string[] servicios = { "Lavado y secado", "Secado", "Edredón", "Cobija mediana",
                            "Cobija pequeña", "Zapatos de color", "Zapatos blancos" };
 
+    List<string> fotos = new List<string>();   // rutas de todas las fotos del pedido 
     public vNuevoPedido()
     {
         InitializeComponent();
@@ -66,6 +67,48 @@ public partial class vNuevoPedido : ContentPage
         return cantidad * precios[pkServicio.SelectedIndex];
     }
 
+    // Sensor: cámara. Cada vez que se presiona agrega una foto más al pedido
+    private async void btnFoto_Clicked(object sender, EventArgs e)
+    {
+        try
+        {
+            FileResult? foto;
+
+            if (MediaPicker.Default.IsCaptureSupported)
+                foto = await MediaPicker.Default.CapturePhotoAsync();
+            else
+                foto = await MediaPicker.Default.PickPhotoAsync();
+
+            if (foto == null)
+                return;   // el usuario canceló
+
+            // Nombre único: fecha + número de foto
+            string nombre = "pedido_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + "_" + (fotos.Count + 1) + ".jpg";
+            string ruta = Path.Combine(FileSystem.AppDataDirectory, nombre);
+
+            using (Stream origen = await foto.OpenReadAsync())
+            using (FileStream destino = File.OpenWrite(ruta))
+            {
+                await origen.CopyToAsync(destino);
+            }
+
+            // Guarda la ruta en la lista y muestra la miniatura
+            fotos.Add(ruta);
+            hslFotos.Children.Add(new Image
+            {
+                Source = ImageSource.FromFile(ruta),
+                HeightRequest = 150,
+                WidthRequest = 150,
+                Aspect = Aspect.AspectFill
+            });
+            lblFotos.Text = "Fotos: " + fotos.Count;
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Cámara", "No se pudo tomar la foto: " + ex.Message, "OK");
+        }
+    }
+
     private async void btnCalcular_Clicked(object sender, EventArgs e)
     {
         double total = CalcularTotal();
@@ -104,6 +147,7 @@ public partial class vNuevoPedido : ContentPage
             parametros.Add("servicio", servicios[pkServicio.SelectedIndex]);
             parametros.Add("cantidad", txtCantidad.Text.Replace(",", "."));
             parametros.Add("total", total.ToString("0.00", CultureInfo.InvariantCulture));
+            parametros.Add("foto", string.Join(";", fotos));   // todas las rutas separadas por ;
             wc.UploadValues(UrlPedido, "POST", parametros);
 
             await DisplayAlertAsync("Pedido registrado",

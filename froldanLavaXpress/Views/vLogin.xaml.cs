@@ -7,7 +7,9 @@ public partial class vLogin : ContentPage
     {
         { "admin",      "lava2026" },
         { "atencion",   "lx2026"   },
-        { "repartidor", "entrega1" }
+        { "repartidor", "entrega1" },
+        { "froldan",     "Roldan"     }
+
     };
 
     public vLogin()
