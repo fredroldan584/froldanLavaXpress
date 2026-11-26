@@ -39,12 +39,12 @@ public partial class vEntregas : ContentPage
         }
     }
 
-    // Al tocar un pedido abrirá la pantalla de entrega (GPS y mapa, mañana)
+    // Al tocar un pedido abre la pantalla de entrega (GPS y Google Maps)
     private async void listaEntregas_ItemSelected(object sender, SelectedItemChangedEventArgs e)
     {
         if (e.SelectedItem == null) return;
         var objPedido = (Pedido)e.SelectedItem;
         listaEntregas.SelectedItem = null;
-        await DisplayAlertAsync("Entrega", "Pedido N° " + objPedido.codigo + " de " + objPedido.cliente, "OK");
+        await Navigation.PushAsync(new vDetalleEntrega(objPedido));
     }
 }

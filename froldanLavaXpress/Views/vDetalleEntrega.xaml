@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="froldanLavaXpress.Views.vDetalleEntrega"
+             Title="Entrega">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="ENTREGA A DOMICILIO" Style="{StaticResource estiloTitulo}" />
+
+            <!-- Datos del pedido: etiqueta a la izquierda, dato a la derecha -->
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="120,*" RowSpacing="10">
+                <Label Text="Pedido N°:" Grid.Row="0" Grid.Column="0" Style="{StaticResource estiloEtiqueta}" />
+                <Label x:Name="lblPedido" Grid.Row="0" Grid.Column="1" />
+
+                <Label Text="Cliente:" Grid.Row="1" Grid.Column="0" Style="{StaticResource estiloEtiqueta}" />
+                <Label x:Name="lblCliente" Grid.Row="1" Grid.Column="1" />
+
+                <Label Text="Teléfono:" Grid.Row="2" Grid.Column="0" Style="{StaticResource estiloEtiqueta}" />
+                <Label x:Name="lblTelefono" Grid.Row="2" Grid.Column="1" />
+
+                <Label Text="Dirección:" Grid.Row="3" Grid.Column="0" Style="{StaticResource estiloEtiqueta}" />
+                <Label x:Name="lblDireccion" Grid.Row="3" Grid.Column="1" />
+
+                <Label Text="Ubicación:" Grid.Row="4" Grid.Column="0" Style="{StaticResource estiloEtiqueta}" />
+                <Label x:Name="lblUbicacion" Grid.Row="4" Grid.Column="1" FontAttributes="Bold" />
+            </Grid>
+
+            <!-- Sensor GPS -->
+            <Button Text="📍  Guardar ubicación del cliente (GPS)" Style="{StaticResource estiloBoton}"
+                    BackgroundColor="#43A047" Clicked="btnUbicacion_Clicked" />
+
+            <!-- API externa: Google Maps -->
+            <Button Text="🗺️  Cómo llegar (Google Maps)" Style="{StaticResource estiloBoton}"
+                    Clicked="btnMapa_Clicked" />
+
+            <!-- Cierra la entrega -->
+            <Button Text="✅  Marcar como entregado" Style="{StaticResource estiloBoton}"
+                    BackgroundColor="#FB8C00" Clicked="btnEntregado_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

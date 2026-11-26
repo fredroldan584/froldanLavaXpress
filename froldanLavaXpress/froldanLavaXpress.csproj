@@ -81,6 +81,9 @@
 	  <MauiXaml Update="Views\vClientes.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\vDetalleEntrega.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\vDetallePedido.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
